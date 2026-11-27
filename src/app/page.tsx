@@ -121,20 +121,16 @@ export default function Home() {
                 <h1>Hi there!👋</h1>
                 <div className='w-1/4 rounded-full aspect-square bg-[position:75%_25%] bg-[size:150%] float-right bg-[url(/smola.png)] duration-300 hover:bg-[url(/smola.gif)]'></div>
                 <div>
-                  I&#39;m a Computer Science student in my final year at the University of Toronto.
+                  I&#39;m a platform engineer at Mosaic, and I studied Computer Science at the University of Toronto.
+                </div>
+                <div>
+                  These days I mostly work on Kubernetes and cloud infrastructure, but I still like making games and graphics stuff on the side.
                 </div>
                 <div>
                   This website is to showcase some of the stuff I&#39;ve worked on.
                 </div>
               </section>
             </div>
-
-            <section data-section id='projects' className='animate-in duration-300 mt-4 -pt-4 relative cube space-y-16'>
-              <h1 className='mb-4'>[PROJECTS]</h1>
-              {projects.map((project, i) => {
-                return <div data-anim className='animate-in duration-300' key={i}><ProjectDescription {...project} /></div>
-              })}
-            </section>
 
             <section data-section id='experience' className='animate-in duration-300 space-y-4 relative cube bg-primary-800'>
               <h1 className='text-5xl mb-8'>EXPERIENCE</h1>
@@ -146,10 +142,19 @@ export default function Home() {
                 )
               })}
             </section>
+
+            <section data-section id='projects' className='animate-in duration-300 relative cube space-y-4'>
+              <h1 className='text-5xl mb-8'>PROJECTS</h1>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                {projects.map((project, i) => {
+                  return <div data-anim className='animate-in duration-300' key={i}><ProjectDescription {...project} /></div>
+                })}
+              </div>
+            </section>
           </div>
 
         </div>
-        <div className='self-center text-center text-sm mt-40'>Made with TailwindCSS and Nextjs by Howard Yang © 2023</div>
+        <div className='self-center text-center text-sm mt-40'>Made with TailwindCSS and Nextjs by Howard Yang © 2026</div>
         <a className='self-center block underline' href="mailto:yanghoward1@gmail.com">email me</a>
       </div>
     </div>

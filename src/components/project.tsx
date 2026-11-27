@@ -1,25 +1,31 @@
-import { ProjectProps } from "@/proptypes"
+import { ProjectLink, ProjectProps } from "@/proptypes"
+import { FaExternalLinkAlt, FaGithub, FaItchIo } from "react-icons/fa"
+
+const linkMeta: Record<ProjectLink["kind"], { label: string, Icon: typeof FaGithub }> = {
+    github: { label: "Source code", Icon: FaGithub },
+    itch: { label: "Play on itch.io", Icon: FaItchIo },
+    link: { label: "Website", Icon: FaExternalLinkAlt },
+}
 
 export default function ProjectDescription(props: ProjectProps) {
-    const path = props.picture;
-    const style = {'--image-url': `url(${path})`} as React.CSSProperties
     return (
-        <>
-            <div className="grid grid-cols-6 gap-4 items-center">
-                <a
-                    target="_blank"
-                    href={props.url}
-                    style={style}
-                    className={`block aspect-[16/9] col-span-2 bg-primary-600 overflow-hidden shadow-[-20px_-20px_#0f172a]
-                                bg-cover bg-center bg-no-repeat bg-blend-overlay hover:bg-transparent duration-300 bg-[image:var(--image-url)]`}
-                    >
-                </a>
-                <div className="col-span-4 gap-2 flex flex-col z-10">
-                    <a href={props.url} target="_blank" className='text-xl'><b>{props.title} </b> </a>
-                    <div className="col-span-5 text-left text-primary-400">{props.description}</div>
+        <div className="h-full flex flex-col gap-2 p-4 bg-primary-700 border border-primary-600 hover:border-primary-400 duration-200">
+            <div className="flex items-start justify-between gap-4">
+                <h2 className="font-bold leading-7">{props.title}</h2>
+                <div className="flex gap-3 shrink-0 pt-1">
+                    {props.links.map((link, i) => {
+                        const { label, Icon } = linkMeta[link.kind]
+                        return (
+                            <a key={i} href={link.url} target="_blank" rel="noopener noreferrer"
+                               title={label} aria-label={`${props.title}: ${label}`}
+                               className="text-primary-400 hover:text-primary-200 duration-200">
+                                <Icon size="1.25em" />
+                            </a>
+                        )
+                    })}
                 </div>
             </div>
-        </>
-
+            <p className="text-sm leading-6 text-primary-400">{props.description}</p>
+        </div>
     )
 }

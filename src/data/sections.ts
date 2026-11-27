@@ -1,7 +1,7 @@
 const sections = [
     'about',
-    'projects',
     'experience',
+    'projects',
 ]
 
 export default sections
